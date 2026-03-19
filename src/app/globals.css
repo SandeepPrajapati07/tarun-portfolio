@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-navy: #1e3a5f;
+  --color-navy-light: #2d5180;
+  --color-navy-dark: #132840;
+  --color-amber: #d97706;
+  --color-amber-light: #f59e0b;
+  --color-amber-glow: rgba(217, 119, 6, 0.1);
+  --color-warm: #fafaf8;
+  --color-warm-100: #f4f3ef;
+  --color-warm-200: #eae8e1;
+  --color-text: #0f1923;
+  --color-text-2: #4a5568;
+  --color-text-3: #9ca3af;
+  --color-border: #e5e2da;
+
+  /* Fonts */
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-body: var(--font-figtree), "Figtree", system-ui, sans-serif;
+
+  /* Keyframes */
+  --animate-dot-pulse: dot-pulse 2s ease-in-out infinite;
+  --animate-ticker-scroll: ticker-scroll 28s linear infinite;
+  --animate-amber-glow: amber-glow 2s ease-in-out infinite;
+
+  @keyframes dot-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(0.8);
+    }
+  }
+
+  @keyframes ticker-scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes amber-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 8px rgba(217, 119, 6, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 24px rgba(217, 119, 6, 0.6);
+    }
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fafaf8;
+  color: #0f1923;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Dot grid texture */
+.dot-grid {
+  background-image: radial-gradient(circle, #d1cdc4 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(217, 119, 6, 0.2);
+  color: #1e3a5f;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f3ef;
+}
+::-webkit-scrollbar-thumb {
+  background: #d97706;
+  border-radius: 3px;
+}
